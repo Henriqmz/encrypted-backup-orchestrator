@@ -5,14 +5,20 @@ import sqlite3
 from pathlib import Path
 
 from .backup_runner import run_backup
+from .server import run_studio
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Atomic SQLite Backup Orchestrator")
     parser.add_argument("--demo", action="store_true", help="Cria banco/config fictícios e executa backup atômico")
+    parser.add_argument("--serve", action="store_true", help="Inicia o painel web de snapshots e retenção")
+    parser.add_argument("--port", type=int, default=8025, help="Porta do painel web (padrão: 8025)")
     args = parser.parse_args()
+    if args.serve:
+        run_studio(port=args.port)
+        return
     if not args.demo:
-        print("Use --demo para rodar a demonstração local.")
+        print("Use --demo para rodar no terminal ou --serve para abrir o painel web.")
         return
 
     ws = Path("demo_workspace")

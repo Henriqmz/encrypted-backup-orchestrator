@@ -1,6 +1,8 @@
 # Atomic SQLite Backup & Retention Orchestrator
 
-Orquestrador em Python para backups diários seguros de servidores Linux/VPS: realiza **snapshot atômico a quente de bancos SQLite (`sqlite3.backup`)** — evitando corrupção mesmo com escrita ativa em modo WAL — empacota configurações em `.tar.gz`, gera manifesto com checksum **SHA-256** e aplica **política automática de retenção** (remove arquivos mais antigos que N cópias).
+![Interface Atomic SQLite Backup Orchestrator](docs/preview.png)
+
+Orquestrador + **Console Web (`--serve`)** em Python para backups diários seguros de servidores Linux/VPS: realiza **snapshot atômico a quente de bancos SQLite (`sqlite3.backup`)** — evitando corrupção mesmo com escrita ativa em modo WAL — empacota configurações em `.tar.gz`, gera manifesto com checksum **SHA-256** e aplica **política automática de retenção**.
 
 ## Recursos
 
@@ -12,6 +14,7 @@ Orquestrador em Python para backups diários seguros de servidores Linux/VPS: re
 ## Como Executar
 
 ```bash
-python -m src.cli --demo
+python -m src.cli --serve   # Abre o Console Web em http://127.0.0.1:8025
+python -m src.cli --demo    # Executa via CLI
 pytest -v
 ```
